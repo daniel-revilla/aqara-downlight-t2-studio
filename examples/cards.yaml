@@ -1,0 +1,14 @@
+# Add each entry as an individual manual card, or merge into the dashboard cards list.
+- type: custom:aqara-t2-popup-card
+  entity: light.aqara_downlight_t2
+  name: Aqara Downlight T2
+- type: custom:aqara-t2-card
+  entity: light.aqara_downlight_t2
+  name: Aqara Downlight T2 (full)
+  speed_entity: number.aqara_downlight_t2_speed
+  scene_entity: select.aqara_downlight_t2_custom_scene_activate
+  gradient_entity: sensor.aqara_downlight_t2_gradient
+  on_transition_entity: number.aqara_downlight_t2_on_transition_time
+  off_transition_entity: number.aqara_downlight_t2_off_transition_time
+  command_entity: text.aqara_downlight_t2_aqara_command
+  ack_entity: sensor.aqara_downlight_t2_aqara_command_ack

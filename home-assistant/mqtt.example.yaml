@@ -1,0 +1,19 @@
+# Integrar estos dos elementos en la clave mqtt: ya existente, si la hubiera.
+# No crear una segunda clave mqtt: ni reemplazar la configuración existente.
+mqtt:
+  - text:
+      name: "Aqara Downlight T2 Aqara command"
+      default_entity_id: text.aqara_downlight_t2_aqara_command
+      unique_id: aqara_t2_local_command_v0129
+      command_topic: "zigbee2mqtt/Aqara Downlight T2/set"
+      command_template: '{{ {"aqara_command": value} | to_json }}'
+      min: 1
+      max: 255
+      qos: 0
+      retain: false
+  - sensor:
+      name: "Aqara Downlight T2 Aqara command ack"
+      default_entity_id: sensor.aqara_downlight_t2_aqara_command_ack
+      unique_id: aqara_t2_local_command_ack_v0129
+      state_topic: "zigbee2mqtt/Aqara Downlight T2"
+      value_template: '{{ value_json.aqara_command_ack | default("", true) }}'

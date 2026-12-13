@@ -1,0 +1,290 @@
+diff --git a/package-lock.json b/package-lock.json
+index 928fe21..cdb7d86 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1571,6 +1571,13 @@
+                 "react": "^18.0.0 || ^19.0.0"
+             }
+         },
++        "node_modules/@isaacs/nonrecursive-glob-match": {
++            "version": "1.1.0",
++            "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++            "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
++            "dev": true,
++            "license": "BlueOak-1.0.0"
++        },
+         "node_modules/@joshwooding/vite-plugin-react-docgen-typescript": {
+             "version": "0.7.0",
+             "resolved": "https://registry.npmjs.org/@joshwooding/vite-plugin-react-docgen-typescript/-/vite-plugin-react-docgen-typescript-0.7.0.tgz",
+@@ -4932,9 +4939,9 @@
+             }
+         },
+         "node_modules/brace-expansion": {
+-            "version": "5.1.0",
+-            "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.0.tgz",
+-            "integrity": "sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==",
++            "version": "5.1.4",
++            "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.4.tgz",
++            "integrity": "sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==",
+             "dev": true,
+             "license": "MIT",
+             "dependencies": {
+@@ -5174,9 +5181,9 @@
+             }
+         },
+         "node_modules/cross-spawn": {
+-            "version": "7.0.6",
+-            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-            "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++            "version": "7.1.2",
++            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++            "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+             "dev": true,
+             "license": "MIT",
+             "dependencies": {
+@@ -5861,15 +5868,15 @@
+             }
+         },
+         "node_modules/glob": {
+-            "version": "13.0.7",
+-            "resolved": "https://registry.npmjs.org/glob/-/glob-13.0.7.tgz",
+-            "integrity": "sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==",
++            "version": "14.0.8",
++            "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.8.tgz",
++            "integrity": "sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==",
+             "dev": true,
+             "license": "BlueOak-1.0.0",
+             "dependencies": {
+-                "minimatch": "^10.2.2",
++                "minimatch": "^11.0.8",
+                 "minipass": "^7.1.3",
+-                "path-scurry": "^2.0.2"
++                "path-scurry": "^3.0.0"
+             },
+             "engines": {
+                 "node": "18 || 20 || >=22"
+@@ -6920,16 +6927,17 @@
+             }
+         },
+         "node_modules/minimatch": {
+-            "version": "10.2.6",
+-            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+-            "integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
++            "version": "11.0.12",
++            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.12.tgz",
++            "integrity": "sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==",
+             "dev": true,
+             "license": "BlueOak-1.0.0",
+             "dependencies": {
+-                "brace-expansion": "^5.0.8"
++                "@isaacs/nonrecursive-glob-match": "^1.1.0",
++                "brace-expansion": "^5.0.12"
+             },
+             "engines": {
+-                "node": "18 || 20 || >=22"
++                "node": "20 || >=22"
+             },
+             "funding": {
+                 "url": "https://github.com/sponsors/isaacs"
+@@ -7229,9 +7237,9 @@
+             "license": "MIT"
+         },
+         "node_modules/path-scurry": {
+-            "version": "2.0.2",
+-            "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.2.tgz",
+-            "integrity": "sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==",
++            "version": "3.0.3",
++            "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz",
++            "integrity": "sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==",
+             "dev": true,
+             "license": "BlueOak-1.0.0",
+             "dependencies": {
+@@ -7246,9 +7254,9 @@
+             }
+         },
+         "node_modules/path-scurry/node_modules/lru-cache": {
+-            "version": "11.5.3",
+-            "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz",
+-            "integrity": "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==",
++            "version": "11.6.0",
++            "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.0.tgz",
++            "integrity": "sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==",
+             "dev": true,
+             "license": "BlueOak-1.0.0",
+             "engines": {
+diff --git a/package.json b/package.json
+index bd96933..f4de81e 100644
+--- a/package.json
++++ b/package.json
+@@ -106,5 +106,10 @@
+     "funding": {
+         "type": "github",
+         "url": "https://github.com/sponsors/Nerivec"
++    },
++    "overrides": {
++        "@joshwooding/vite-plugin-react-docgen-typescript": {
++            "glob": "14.0.8"
++        }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/src/components/features/Enum.tsx b/src/components/features/Enum.tsx
+index 342e0ec..cc73486 100644
+--- a/src/components/features/Enum.tsx
++++ b/src/components/features/Enum.tsx
+@@ -1,11 +1,13 @@
+-import { memo } from "react";
++import { memo, useId } from "react";
+ import { type EnumFeature, FeatureAccessMode } from "../../types.js";
+ import EnumEditor, { type ValueWithLabelOrPrimitive } from "../editors/EnumEditor.js";
+ import BaseViewer from "./BaseViewer.js";
+ import type { BaseFeatureProps } from "./index.js";
+ import NoAccessError from "./NoAccessError.js";
+ 
+-type EnumProps = BaseFeatureProps<EnumFeature>;
++type EnumProps = BaseFeatureProps<EnumFeature> & {
++    parentFeatures?: { property?: string }[];
++};
+ const BIG_ENUM_SIZE = 6;
+ 
+ const Enum = memo((props: EnumProps) => {
+@@ -16,17 +18,74 @@ const Enum = memo((props: EnumProps) => {
+         minimal,
+     } = props;
+ 
++    const radioGroupId = useId();
++
++    const visibleValues =
++        property === "custom_scene_activate"
++            ? values.filter((value) => value !== "none")
++            : values;
++
++    const isSceneOperation =
++        property === "operation" &&
++        props.parentFeatures?.some(
++            (parent) =>
++                parent.property === "custom_scene_manage"
++        );
++
++    if (
++        isSceneOperation &&
++        (access & FeatureAccessMode.SET)
++    ) {
++        return (
++            <div className="flex flex-col items-start gap-3">
++                {values.map((option) => (
++                    <label
++                        key={String(option)}
++                        className="flex cursor-pointer items-center gap-3"
++                    >
++                        <input
++                            type="radio"
++                            name={radioGroupId}
++                            className="radio radio-primary radio-sm"
++                            checked={deviceValue === option}
++                            onChange={() => {
++                                void onChange({
++                                    operation: option,
++                                });
++                            }}
++                        />
++                        <span>
++                            {option === "overwrite"
++                                ? "Overwrite scene"
++                                : option === "rename"
++                                  ? "Rename scene"
++                                  : option === "delete"
++                                    ? "Delete scene"
++                                    : String(option)}
++                        </span>
++                    </label>
++                ))}
++            </div>
++        );
++    }
++
+     if (access & FeatureAccessMode.SET) {
+         return (
+             <EnumEditor
+                 onChange={(value) => onChange(property ? { [property]: value } : value)}
+-                values={values}
++                values={visibleValues}
+                 value={
+                     deviceValue != null && (typeof deviceValue === "string" || typeof deviceValue === "number" || typeof deviceValue === "object")
+                         ? (deviceValue as ValueWithLabelOrPrimitive)
+                         : ""
+                 }
+-                minimal={minimal || values.length > BIG_ENUM_SIZE}
++                minimal={
++                    minimal ||
++                    (
++                        property !== "custom_scene_activate" &&
++                        visibleValues.length > BIG_ENUM_SIZE
++                    )
++                }
+             />
+         );
+     }
+diff --git a/src/components/features/FeatureSubFeatures.tsx b/src/components/features/FeatureSubFeatures.tsx
+index f334284..f543b26 100644
+--- a/src/components/features/FeatureSubFeatures.tsx
++++ b/src/components/features/FeatureSubFeatures.tsx
+@@ -95,7 +95,15 @@ export default function FeatureSubFeatures({
+ 
+     return (
+         <>
+-            {features.map((subFeature) => (
++        {features.filter((subFeature) => {
++            if (
++                property === "custom_scene_manage" &&
++                subFeature.property === "new_name"
++            ) {
++                return state.operation === "rename";
++            }
++                return true;
++            }).map((subFeature) => (
+                 <Feature
+                     // @ts-expect-error typing failure
+                     key={getFeatureKey(subFeature)}
+@@ -107,14 +115,37 @@ export default function FeatureSubFeatures({
+                     onChange={onFeatureChange}
+                     onRead={onFeatureRead}
+                     featureWrapperClass={featureWrapperClass}
+-                    minimal={minimal}
++                    minimal={
++                minimal ||
++                (
++                    property === "custom_scene_manage" &&
++                    subFeature.property === "target_scene"
++                )
++            }
+                     endpointSpecific={endpointSpecific}
+                     steps={steps?.[subFeature.name]}
+                 />
+             ))}
+             {isRoot && (
+-                <div className="self-end float-right mt-2">
+-                    <Button className={`btn btn-primary ${minimal ? "btn-sm" : ""}`} onClick={onRootApply} title={feature.property ?? feature.name}>
++                <div
++               className={
++                        property === "custom_scene_create" ||
++                        property === "custom_scene_manage" ||
++                        property === "level_config"
++                        ? "self-start float-left mt-2"
++                        : "self-end float-right mt-2"
++                }
++        >
++                    <Button
++                        className={`btn ${
++                            property === "custom_scene_manage" &&
++                            state.operation === "delete"
++                                ? "btn-error"
++                                : "btn-primary"
++                        } ${minimal ? "btn-sm" : ""}`}
++                        onClick={onRootApply}
++                        title={feature.property ?? feature.name}
++                    >
+                         {t(($) => $.apply)}
+                     </Button>
+                 </div>

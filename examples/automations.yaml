@@ -1,0 +1,79 @@
+# Add individual items via HA automation YAML editor; omit leading '- ' in that editor.
+# Test events only. Use existing authorized HA automation triggers in production.
+- alias: "Aqara T2 - Test escena Relax"
+  triggers:
+    - trigger: event
+      event_type: aqara_t2_test_scene
+  conditions: []
+  actions:
+    - action: select.select_option
+      target:
+        entity_id: select.aqara_downlight_t2_custom_scene_activate
+      data:
+        option: Relax
+    - wait_template: "{{ is_state('select.aqara_downlight_t2_custom_scene_activate', 'Relax') }}"
+      timeout: "00:00:15"
+      continue_on_timeout: false
+  mode: single
+- alias: "Aqara T2 - Test efecto dinamico"
+  triggers:
+    - trigger: event
+      event_type: aqara_t2_test_effect
+  conditions: []
+  actions:
+    - action: light.turn_on
+      target:
+        entity_id: light.aqara_downlight_t2
+      data:
+        brightness_pct: 70
+    - wait_template: >-
+        {{ is_state('light.aqara_downlight_t2', 'on')
+           and state_attr('light.aqara_downlight_t2', 'effect') == 'stop_effect' }}
+      timeout: "00:00:15"
+      continue_on_timeout: false
+    - action: mqtt.publish
+      data:
+        topic: "zigbee2mqtt/Aqara Downlight T2/set"
+        payload: '{"gradient":["#FF0000","#0000FF","#00FF00"]}'
+        qos: 0
+        retain: false
+    - wait_template: >-
+        {{ (states('sensor.aqara_downlight_t2_gradient')
+            | replace("'", '"') | from_json([])) == ["#FF0000","#0000FF","#00FF00"] }}
+      timeout: "00:00:15"
+      continue_on_timeout: false
+    - action: number.set_value
+      target:
+        entity_id: number.aqara_downlight_t2_speed
+      data:
+        value: 35
+    - wait_template: "{{ states('number.aqara_downlight_t2_speed') | float(-1) == 35 }}"
+      timeout: "00:00:15"
+      continue_on_timeout: false
+    - action: light.turn_on
+      target:
+        entity_id: light.aqara_downlight_t2
+      data:
+        effect: color_fade
+    - wait_template: "{{ state_attr('light.aqara_downlight_t2', 'effect') == 'color_fade' }}"
+      timeout: "00:00:15"
+      continue_on_timeout: false
+  mode: single
+- alias: "Aqara T2 - Test transiciones"
+  triggers:
+    - trigger: event
+      event_type: aqara_t2_test_transitions
+  conditions: []
+  actions:
+    - action: mqtt.publish
+      data:
+        topic: "zigbee2mqtt/Aqara Downlight T2/set"
+        payload: '{"level_config":{"on_transition_time":1.5,"off_transition_time":3}}'
+        qos: 0
+        retain: false
+    - wait_template: >-
+        {{ states('number.aqara_downlight_t2_on_transition_time') | float(-1) == 1.5
+           and states('number.aqara_downlight_t2_off_transition_time') | float(-1) == 3 }}
+      timeout: "00:00:15"
+      continue_on_timeout: false
+  mode: single
