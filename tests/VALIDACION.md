@@ -37,3 +37,27 @@ Referencia: un Aqara LS-L08D firmware 12, usuario reportó pruebas satisfactoria
 ## E. Comprobaciones automáticas incluidas
 
 `bash tests/check-static.sh` valida sintaxis JS con Node, checksums, estadística del parche y muestra informe guardado de npm. No ejecuta Zigbee2MQTT, Home Assistant ni tests de navegador. Las pruebas simuladas históricas no se han recuperado como código ejecutable; por ello no se afirma que se incluyan sus suites. La suite upstream de WindFront se ejecuta durante la compilación limpia.
+
+## F. Evidencias verificadas — 2026-12-13
+
+- Clonado limpio de WindFront v2.15.5.
+- Commit eedbc739829fa2eb2e9ce2a167081169c3d8f5f0.
+- Node.js 22.24.0 y npm 12.2.3.
+- Aplicacion del parche: correcta.
+- npm ci: correcto.
+- TypeScript: cero errores.
+- Vitest: 49 de 49 tests superados.
+- npm audit: cero vulnerabilidades detectadas.
+- Build de produccion y onboarding: correctos.
+- Cuatro scripts de instalacion bloqueados por npm, sin impedir el build.
+- Advertencias de tamano de chunks de Vite, no bloqueantes.
+- Comprobaciones estaticas del paquete: correctas.
+- SHA-256: cinco archivos verificados.
+- Revision preliminar de credenciales en el historial Git: sin coincidencias.
+- Licencias upstream GPL, Apache y MIT verificadas.
+- Rootfs del scaffold comparado sin diferencias de contenido.
+- Dockerfile y configuracion personalizados comparados con upstream.
+
+Estas evidencias no sustituyen las pruebas fisicas,
+de concurrencia, seguridad de permisos, instalacion integral
+ni validacion con multiples luminarias.

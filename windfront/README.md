@@ -25,11 +25,11 @@ npm audit
 npm run build
 ```
 
-Stop on any error or unexpected source revision. Do not apply the patch a second time. `npm ci` uses the patched lockfile; review any new audit results rather than automatically running `npm audit fix`. The development branch previously built and tested successfully, but this precise fresh-clone procedure has not yet been rerun. Check `dist/index.html`, `dist/assets` and `dist/onboarding` after build.
+Stop on any error or unexpected source revision. Do not apply the patch a second time. `npm ci` uses the patched lockfile; review any new audit results rather than automatically running `npm audit fix`. A clean build from the pinned upstream commit was successfully completed on 2026-12-13 using Node.js 22.24.0 and npm 12.2.3. All 49 tests passed, TypeScript reported no errors, npm audit reported zero vulnerabilities, and both production and onboarding builds completed. Check `dist/index.html`, `dist/assets` and `dist/onboarding` after build.
 
 ## Package as a local Home Assistant app
 
-The successful deployment used the upstream `ha-zigbee2mqtt-windfront/windfront` app scaffold, retaining its `rootfs` (nginx config, MIME definitions, s6 startup scripts), replacing its Dockerfile/configuration and copying `dist/`. The original Mac clone reported scaffold commit `c5f5a4d697f3ace055e47941800c6fdcdc4a7822`. **Before public release, verify its exact license files and compare the local customized scaffold with this revision.** Do not silently use today's `main` as a reproducible pin. For the existing installation, use the already validated `~/Documents/ha_windfront/windfront-custom` directory. For a fresh install, clone the scaffold and check out the recorded revision:
+The successful deployment used the upstream `ha-zigbee2mqtt-windfront/windfront` app scaffold, retaining its `rootfs` (nginx config, MIME definitions, s6 startup scripts), replacing its Dockerfile/configuration and copying `dist/`. The original Mac clone reported scaffold commit `c5f5a4d697f3ace055e47941800c6fdcdc4a7822`. The Apache-2.0 license was verified at this exact revision on 2026-12-13. The local rootfs matched upstream, and the customized Dockerfile and configuration were compared. Do not silently use today's `main` as a reproducible pin. For the existing installation, use the already validated `~/Documents/ha_windfront/windfront-custom` directory. For a fresh install, clone the scaffold and check out the recorded revision:
 
 ```bash
 cd "$HOME/Documents/aqara-build"
@@ -39,7 +39,7 @@ cp -R ha-zigbee2mqtt-windfront/windfront windfront-custom
 cp -R zigbee2mqtt-windfront/dist windfront-custom/dist
 ```
 
-The following two files reproduce the essential customization from the validated setup. Compare against the actual installed scaffold before declaring a clean build validated. Preserve its license and attribution files. Do not include an `image:` key pointing to upstream prebuilt images: this app must build the local `dist`.
+The following two files reproduce the essential customization from the validated setup. The frontend clean build and local scaffold comparison have been validated separately. A fresh end-to-end Home Assistant installation remains untested. Preserve its license and attribution files. Do not include an `image:` key pointing to upstream prebuilt images: this app must build the local `dist`.
 
 `windfront-custom/config.yaml`:
 
@@ -81,7 +81,7 @@ RUN chmod 755 /etc/s6-overlay/s6-rc.d/nginx/run \
     /etc/s6-overlay/s6-rc.d/nginx/finish
 ```
 
-These are documented reconstruction snippets, not independently tested app packaging files; the upstream scaffold and exact local Dockerfile must be checked before fresh installation. The local base image tag is not pinned by digest. Do not label the complete image as Apache-only: the frontend is GPL-3.0 upstream.
+These are documented reconstruction snippets, not independently tested app packaging files. The local Dockerfile and configuration were compared with the pinned upstream scaffold. A fresh installation using these snippets remains untested. Do not reproduce the historical Apache-only Docker image license label for the combined GPL frontend and Apache scaffold. The local base image tag is not pinned by digest. Do not label the complete image as Apache-only: the frontend is GPL-3.0 upstream.
 
 ## Deploy (successful Samba method)
 

@@ -40,3 +40,11 @@ The native Home Assistant More Info dialog is not globally replaced. The custom 
 ## License and attribution
 
 Publication is gated on review and approval of the applicable licenses. This preparation bundle does not yet grant a new project-wide license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Do not publish until the release checklist is complete.
+
+## License and acknowledgements
+
+Original contributions are licensed under GPL-3.0-or-later.
+See [LICENSE](LICENSE) and
+[third-party notices](THIRD_PARTY_NOTICES.md).
+
+Third-party components retain their respective licenses.
