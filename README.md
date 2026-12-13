@@ -2,7 +2,7 @@
 
 Local-first advanced controls for Aqara Downlight T2 (LS-L08D, Zigbee model `lumi.models.4447_6213`) using Zigbee2MQTT and Home Assistant. An optional standalone WindFront customization complements the Home Assistant card. This is an independent community project, not affiliated with Aqara, Shelly, Home Assistant or Zigbee2MQTT.
 
-**Status:** v1.0 preparation — source snapshot v0.12.9-rc.1, reported working on one physical downlight, including automations, direct button binding and non-admin controls. Not yet a public release or a general compatibility guarantee. The LS-L08E is declared as a white-label variant in the converter but has not been separately validated. See [release gates](docs/PUBLICACION.md).
+**Status:** v1.0.0 — first public release. Based on the v0.12.9-rc.1 source snapshot, validated on one reference LS-L08D downlight. Multi-device installations and LS-L08E remain unvalidated. See the [validation checklist](tests/VALIDACION.md).
 
 [Guía completa en español](docs/INSTALACION.md) · [English quick start](docs/QUICKSTART.en.md) · [Technical reference](docs/ARQUITECTURA.md) · [Test checklist](tests/VALIDACION.md)
 
@@ -36,10 +36,6 @@ Local-first advanced controls for Aqara Downlight T2 (LS-L08D, Zigbee model `lum
 5. Optionally install the WindFront patch and configure direct binding. Complete the validation checklist before deploying to other lights.
 
 The native Home Assistant More Info dialog is not globally replaced. The custom popup opens from the compact card. Device-specific advanced commands are not supported as group commands. The two command/ACK entities are manually configured per light. See [security and known limitations](SECURITY.md).
-
-## License and attribution
-
-Publication is gated on review and approval of the applicable licenses. This preparation bundle does not yet grant a new project-wide license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Do not publish until the release checklist is complete.
 
 ## License and acknowledgements
 

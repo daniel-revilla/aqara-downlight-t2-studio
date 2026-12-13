@@ -1,4 +1,10 @@
-# Preparar GitHub y publicar v1.0
+# Procedimiento de publicación y mantenimiento
+
+La siguiente guía conserva el procedimiento histórico de preparación de v1.0.0. No es necesario reinicializar el repositorio ni repetir los pasos ya completados.
+
+Las evidencias de validación están recogidas en [VALIDACION.md](../tests/VALIDACION.md) y las licencias en [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
+Para futuras versiones, crear un nuevo tag y conservar los tags publicados.
 
 ## 1. Confirmar el snapshot en el Mac
 
@@ -50,7 +56,7 @@ Desde el directorio descomprimido, solo para un repositorio nuevo. Este proyecto
 bash tests/check-static.sh
 git init --object-format=sha256 -b main
 git add README.md CHANGELOG.md SECURITY.md THIRD_PARTY_NOTICES.md .gitignore \
-  SHA256SUMS docs examples tests external-converter home-assistant windfront
+  LICENSE LICENSES SHA256SUMS docs examples tests external-converter home-assistant windfront
 git diff --cached --stat
 git diff --cached --check
 git status --short
@@ -62,7 +68,7 @@ Revisa la lista y el contenido antes de crear el commit. El repositorio debe con
 git commit -m "Prepare Aqara T2 Studio v1.0 release candidate"
 ```
 
-En https://github.com/new, inicia sesión y crea el repositorio **Private**, sin inicializar README, .gitignore ni licencia (ya hay archivos locales y la licencia está pendiente de revisión). GitHub mostrará la URL; sustituye `TU_USUARIO` en los comandos. Autentícate mediante SSH, GitHub CLI (`gh auth login`) o el gestor de credenciales; nunca escribas un token en la URL o documentación.
+En https://github.com/new, inicia sesión y crea el repositorio **Private**, sin inicializar README, .gitignore ni licencia (ya hay archivos locales y los textos de licencia están incluidos). GitHub mostrará la URL; sustituye `TU_USUARIO` en los comandos. Autentícate mediante SSH, GitHub CLI (`gh auth login`) o el gestor de credenciales; nunca escribas un token en la URL o documentación.
 
 ```bash
 git remote add origin https://github.com/TU_USUARIO/aqara-downlight-t2-studio.git

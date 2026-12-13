@@ -1,6 +1,6 @@
 # Guía de instalación desde cero
 
-**Aqara Downlight T2 Studio — preparación v1.0** · 13 de diciembre de 2026
+**Aqara Downlight T2 Studio — v1.0.0** · 13 de diciembre de 2026
 
 Esta guía describe la ruta de instalación que consolidó el proyecto, no la cronología de intentos fallidos. Los archivos de referencia permanecen en sus versiones efectivamente validadas. No es necesario instalar versiones intermedias. Las comprobaciones de una instalación nueva completa y de varios downlights simultáneos siguen pendientes.
 

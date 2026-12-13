@@ -14,8 +14,8 @@ HA 2026.10 restringió `mqtt.publish` a administradores; la tarjeta usa una enti
 - Historial de seis ACK por endpoint en memoria; no persiste a través de reinicios. No es un mecanismo de exactly-once. Si el ACK se pierde, la operación podría haberse completado.
 - `mqtt.example.yaml` no es discovery automático: dos entidades manuales por luminaria, IDs únicos y topics fijos. No usar topics de grupo.
 - Firmware 12 y un Aqara físico son la referencia; múltiples unidades, otras versiones y LS-L08E no están físicamente validadas. El comportamiento de un efecto tras apagado o corte no está garantizado.
-- No se ha realizado pentest, auditoría de HA/Mosquitto completos, ni reconstrucción limpia independiente de WindFront. `npm audit` es una fotografía de vulnerabilidades conocidas, no una certificación. La revisión del scaffold de WindFront está registrada en su guía; queda verificar su contenido local y reproducibilidad antes de publicar.
+- No se ha realizado un pentest ni una auditoría exhaustiva de HA y Mosquitto. La compilación limpia de WindFront y la comparación del scaffold se completaron el 13-12-2026. npm audit reportó cero vulnerabilidades conocidas en esa fecha. Una instalación integral nueva sigue pendiente.
 
 ## Reportar problemas
 
-Antes de la publicación, el propietario del repositorio debe habilitar y documentar un canal privado (por ejemplo, GitHub Private Vulnerability Reporting). No publiques contraseñas, tokens, claves Zigbee, backups de HA, logs sin anonimizar, direcciones privadas, nombres de red ni datos personales. Incluye versión, modelo, firmware, pasos mínimos, resultado y evidencia redactada.
+Reporta las vulnerabilidades de forma privada mediante [GitHub Security Advisories](https://github.com/daniel-revilla/aqara-downlight-t2-studio/security/advisories/new). No publiques credenciales, claves Zigbee, backups ni datos personales. Incluye versión, modelo, firmware, pasos mínimos y evidencia anonimizada.
