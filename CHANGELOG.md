@@ -3,6 +3,9 @@
 ## v1.0 — preparación, no publicada (2026-12-13)
 - Snapshot sin cambios del conversor y tarjeta v0.12.9-rc.1, parche WindFront custom.4 y YAML MQTT.
 - Guías ES/EN, ejemplos, checklist, checksums y notas de licencias.
+- Nombre definitivo: Aqara Downlight T2 Studio.
+- Los hashes del conversor y tarjeta coinciden con las copias del Mac; primera subida al repositorio privado completada según el instalador.
+- Registrada la revisión del scaffold de WindFront: `c5f5a4d697f3ace055e47941800c6fdcdc4a7822`.
 - Pendiente: reproducibilidad desde clon limpio, revisión de licencias exactas y comparación con archivos instalados.
 
 ## v0.12.9-rc.1 — validada en instalación de referencia

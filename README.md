@@ -1,4 +1,4 @@
-# Aqara Downlight T2 Enhanced
+# Aqara Downlight T2 Studio
 
 Local-first advanced controls for Aqara Downlight T2 (LS-L08D, Zigbee model `lumi.models.4447_6213`) using Zigbee2MQTT and Home Assistant. An optional standalone WindFront customization complements the Home Assistant card. This is an independent community project, not affiliated with Aqara, Shelly, Home Assistant or Zigbee2MQTT.
 

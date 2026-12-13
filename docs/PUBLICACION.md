@@ -4,10 +4,10 @@
 
 El paquete ya incluye los archivos rc.1 recuperados de la conversación, el YAML y el parche custom.4. No contiene tu copia local completa de WindFront, dist, credenciales, backups, logs ni capturas personales. No copies íntegro `~/Documents/ha_windfront` al repositorio público.
 
-Descomprime el ZIP en `~/Documents` (debe quedar `~/Documents/aqara-downlight-t2-enhanced`). Compara los archivos exactos que tienes allí y los que están instalados:
+Descomprime el ZIP en `~/Documents` (debe quedar `~/Documents/aqara-downlight-t2-studio`). Compara los archivos exactos que tienes allí y los que están instalados:
 
 ```bash
-cd ~/Documents/aqara-downlight-t2-enhanced
+cd ~/Documents/aqara-downlight-t2-studio
 shasum -a 256 external-converter/aqara_downlight_t2.mjs \
   home-assistant/aqara-t2-card.js
 shasum -a 256 ~/Documents/ha_windfront/aqara_downlight_t2.mjs \
@@ -42,13 +42,13 @@ Conserva esos textos y avisos en el repositorio con su atribución. Verifica los
 
 ## 2. Repositorio privado primero
 
-Nombre propuesto: `aqara-downlight-t2-enhanced`. Descripción: `Local Aqara Downlight T2 advanced effects, scenes, transitions and Home Assistant UI for Zigbee2MQTT.`
+Nombre definitivo: `aqara-downlight-t2-studio`. Descripción: `Local Aqara Downlight T2 advanced effects, scenes, transitions and Home Assistant UI for Zigbee2MQTT.`
 
-Desde el directorio descomprimido:
+Desde el directorio descomprimido, solo para un repositorio nuevo. Este proyecto remoto anuncia SHA-256; si se utiliza otro remoto, comprobar su formato antes de inicializar. Si Git ya está configurado, no reinicializarlo:
 
 ```bash
 bash tests/check-static.sh
-git init -b main
+git init --object-format=sha256 -b main
 git add README.md CHANGELOG.md SECURITY.md THIRD_PARTY_NOTICES.md .gitignore \
   SHA256SUMS docs examples tests external-converter home-assistant windfront
 git diff --cached --stat
@@ -59,13 +59,13 @@ git status --short
 Revisa la lista y el contenido antes de crear el commit. El repositorio debe contener ejemplos, no secretos. Las líneas heredadas del parche pueden tener espacios; si `git diff --cached --check` señala espacios en el archivo `.patch`, no los elimines a ciegas: son parte de la sintaxis/contexto del parche y cambiarían el hash. Inspecciona la advertencia y valida el parche con `git apply --check` en el clon base.
 
 ```bash
-git commit -m "Prepare Aqara T2 Enhanced v1.0 release candidate"
+git commit -m "Prepare Aqara T2 Studio v1.0 release candidate"
 ```
 
 En https://github.com/new, inicia sesión y crea el repositorio **Private**, sin inicializar README, .gitignore ni licencia (ya hay archivos locales y la licencia está pendiente de revisión). GitHub mostrará la URL; sustituye `TU_USUARIO` en los comandos. Autentícate mediante SSH, GitHub CLI (`gh auth login`) o el gestor de credenciales; nunca escribas un token en la URL o documentación.
 
 ```bash
-git remote add origin https://github.com/TU_USUARIO/aqara-downlight-t2-enhanced.git
+git remote add origin https://github.com/TU_USUARIO/aqara-downlight-t2-studio.git
 git remote -v
 git push -u origin main
 ```
@@ -87,7 +87,7 @@ No uses `--force`. Si ya existe `origin`, comprueba a qué repositorio apunta an
 Actualiza el README y changelog a release v1.0; mantén las versiones de los componentes que efectivamente has probado o realiza nueva validación si las cambias. Tras un commit de cierre, etiqueta ese commit:
 
 ```bash
-git tag -a v1.0.0 -m "Aqara Downlight T2 Enhanced v1.0.0"
+git tag -a v1.0.0 -m "Aqara Downlight T2 Studio v1.0.0"
 git push origin main
 git push origin v1.0.0
 ```

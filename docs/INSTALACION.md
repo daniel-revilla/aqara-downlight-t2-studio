@@ -1,6 +1,6 @@
 # Guía de instalación desde cero
 
-**Aqara Downlight T2 Enhanced — preparación v1.0** · 13 de diciembre de 2026
+**Aqara Downlight T2 Studio — preparación v1.0** · 13 de diciembre de 2026
 
 Esta guía describe la ruta de instalación que consolidó el proyecto, no la cronología de intentos fallidos. Los archivos de referencia permanecen en sus versiones efectivamente validadas. No es necesario instalar versiones intermedias. Las comprobaciones de una instalación nueva completa y de varios downlights simultáneos siguen pendientes.
 
@@ -56,10 +56,10 @@ homeassistant:
 
 Habilitar JavaScript externo permite ejecutar código con los permisos del servicio. Instala únicamente código revisado y de confianza. En Zigbee2MQTT 2.11+ esta opción es necesaria para cargar los archivos externos. No confundir con el YAML de opciones de la aplicación de HA.
 
-En el Mac, una vez montado `smb://homeassistant.local/config` y descomprimido el repositorio en `~/Documents/aqara-downlight-t2-enhanced`, se puede copiar así (ajusta ambas rutas si difieren):
+En el Mac, una vez montado `smb://homeassistant.local/config` y descomprimido el repositorio en `~/Documents/aqara-downlight-t2-studio`, se puede copiar así (ajusta ambas rutas si difieren):
 
 ```bash
-cd ~/Documents/aqara-downlight-t2-enhanced
+cd ~/Documents/aqara-downlight-t2-studio
 mkdir -p /Volumes/config/zigbee2mqtt/external_converters
 cp external-converter/aqara_downlight_t2.mjs \
   /Volumes/config/zigbee2mqtt/external_converters/aqara_downlight_t2.mjs

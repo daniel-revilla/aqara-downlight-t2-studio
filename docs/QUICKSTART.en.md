@@ -17,7 +17,7 @@ name: Aqara Downlight T2
 Use `custom:aqara-t2-card` for the full card. See `examples/cards.yaml` for ID overrides. The `mqtt_topic` setting from old versions is not required by the final card. The modal opens from the compact card; native global More Info remains unchanged. The labels are currently in Spanish.
 
 6. Optional: use a compatible Shelly Gen4 in Zigbee profile, `detached` switch mode and `momentary` switch type. Have an electrician ensure the light remains safely powered during normal use. In the Zigbee2MQTT Bind tab, bind the correct switch endpoint to the light (endpoint 1) using `genOnOff`. Check that physical control works and reports state. Direct binding is independent of HA when the Zigbee path remains available.
-7. Optional: apply and build the WindFront source patch using [windfront/README.md](../windfront/README.md). A scaffold revision must be pinned before claiming full reproduction; its exact historical commit is not yet recorded.
+7. Optional: apply and build the WindFront source patch using [windfront/README.md](../windfront/README.md). The scaffold revision is recorded in the WindFront guide; a clean build and packaging comparison remain pending.
 8. Test effects, scenes, color drafts, transitions, non-admin users, concurrent operations and recovery. No multi-light physical validation has been completed; avoid proprietary commands directed at groups.
 
 Upstream docs: [Z2M external converters](https://www.zigbee2mqtt.io/advanced/more/external_converters.html), [binding](https://www.zigbee2mqtt.io/guide/usage/binding.html), [MQTT Text](https://www.home-assistant.io/integrations/text.mqtt/), [HA custom cards](https://developers.home-assistant.io/docs/frontend/custom-ui/custom-card/).

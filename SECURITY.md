@@ -14,7 +14,7 @@ HA 2026.10 restringió `mqtt.publish` a administradores; la tarjeta usa una enti
 - Historial de seis ACK por endpoint en memoria; no persiste a través de reinicios. No es un mecanismo de exactly-once. Si el ACK se pierde, la operación podría haberse completado.
 - `mqtt.example.yaml` no es discovery automático: dos entidades manuales por luminaria, IDs únicos y topics fijos. No usar topics de grupo.
 - Firmware 12 y un Aqara físico son la referencia; múltiples unidades, otras versiones y LS-L08E no están físicamente validadas. El comportamiento de un efecto tras apagado o corte no está garantizado.
-- No se ha realizado pentest, auditoría de HA/Mosquitto completos, ni reconstrucción limpia independiente de WindFront. `npm audit` es una fotografía de vulnerabilidades conocidas, no una certificación. La aplicación local de WindFront necesita fijar la revisión de su scaffold antes de publicar.
+- No se ha realizado pentest, auditoría de HA/Mosquitto completos, ni reconstrucción limpia independiente de WindFront. `npm audit` es una fotografía de vulnerabilidades conocidas, no una certificación. La revisión del scaffold de WindFront está registrada en su guía; queda verificar su contenido local y reproducibilidad antes de publicar.
 
 ## Reportar problemas
 

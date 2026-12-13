@@ -7,7 +7,7 @@ Optional standalone frontend. No changes are needed to Zigbee2MQTT's bundled fro
 The reference used Node v22.24.0 and npm 12.2.3. Use a separate working directory; do not overwrite a working clone. Record and compare the tag commit to the reference `eedbc739829fa2eb2e9ce2a167081169c3d8f5f0` (from the reported Git output).
 
 ```bash
-REPO="$HOME/Documents/aqara-downlight-t2-enhanced"
+REPO="$HOME/Documents/aqara-downlight-t2-studio"
 mkdir -p "$HOME/Documents/aqara-build"
 cd "$HOME/Documents/aqara-build"
 git clone https://github.com/Nerivec/zigbee2mqtt-windfront.git
@@ -29,13 +29,12 @@ Stop on any error or unexpected source revision. Do not apply the patch a second
 
 ## Package as a local Home Assistant app
 
-The successful deployment used the upstream `ha-zigbee2mqtt-windfront/windfront` app scaffold, retaining its `rootfs` (nginx config, MIME definitions, s6 startup scripts), replacing its Dockerfile/configuration and copying `dist/`. The source revision of that scaffold was not captured in the conversation. **Before public release, recover its commit and exact license files from the original Mac clone.** Do not silently use today's `main` as a reproducible pin. For the existing installation, use the already validated `~/Documents/ha_windfront/windfront-custom` directory. For a fresh install, clone the scaffold and check out the recorded revision once obtained:
+The successful deployment used the upstream `ha-zigbee2mqtt-windfront/windfront` app scaffold, retaining its `rootfs` (nginx config, MIME definitions, s6 startup scripts), replacing its Dockerfile/configuration and copying `dist/`. The original Mac clone reported scaffold commit `c5f5a4d697f3ace055e47941800c6fdcdc4a7822`. **Before public release, verify its exact license files and compare the local customized scaffold with this revision.** Do not silently use today's `main` as a reproducible pin. For the existing installation, use the already validated `~/Documents/ha_windfront/windfront-custom` directory. For a fresh install, clone the scaffold and check out the recorded revision:
 
 ```bash
 cd "$HOME/Documents/aqara-build"
 git clone https://github.com/Nerivec/ha-zigbee2mqtt-windfront.git
-# Replace PINNED_SCAFFOLD_COMMIT with the verified SHA from the original clone.
-git -C ha-zigbee2mqtt-windfront checkout PINNED_SCAFFOLD_COMMIT
+git -C ha-zigbee2mqtt-windfront checkout c5f5a4d697f3ace055e47941800c6fdcdc4a7822
 cp -R ha-zigbee2mqtt-windfront/windfront windfront-custom
 cp -R zigbee2mqtt-windfront/dist windfront-custom/dist
 ```
